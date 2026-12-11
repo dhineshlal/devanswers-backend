@@ -6,6 +6,14 @@ import dotenv from "dotenv";
 
 async function query1() {
   // Create a user with name Robin, email robin@example.com, password hashed_password_7, and createdAt set to 2025-06-25T10:15:00Z
+  const user = new User({
+    name: "Robin",
+    email: "robin@example.com",
+    password: "hashed_password_7",
+    createdAt: new Date("2025-06-25T10:15:00Z"),
+  });
+  await user.save();
+  console.log(user);
 }
 
 async function query2() {
@@ -111,19 +119,38 @@ async function query16() {
 }
 
 async function query17() {
-  // Write code for Query 17 here
+  // Update the tags of the question 'Why is my async function returning a promise instead of the actual value?' to ['javascript', 'async']
+  await Question.updateOne(
+    { title: "Why is my async function returning a promise instead of the actual value?" },
+    { $set: { tags: ["javascript", "async"] } }
+  );
+  console.log("Question tags updated.");
 }
 
 async function query18() {
-  // Write code for Query 18 here
+  // Update the name of the user with email 'alice@example.com' to 'Alice Smith'
+  await User.updateOne(
+    { email: "alice@example.com" },
+    { $set: { name: "Alice Smith" } }
+  );
+  console.log("User name updated.");
 }
 
 async function query19() {
-  // Write code for Query 19 here
+  // Delete the user with email 'jhonny@example.com'.
+  await User.deleteOne({ email: "jhonny@example.com" });
+  console.log("User deleted.");
 }
 
 async function query20() {
-  // Write code for Query 20 here
+  // Delete all answers of the user with email 'alice@example.com'.
+  const user = await User.findOne({ email: "alice@example.com" });
+  if (user) {
+    await Answer.deleteMany({ author: user._id });
+    console.log("Answers deleted.");
+  } else {
+    console.log("User not found.");
+  }
 }
 
 async function runQueries() {
