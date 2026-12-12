@@ -4,7 +4,9 @@ import User from "../models/User.js";
 import Question from "../models/Question.js";
 import Answer from "../models/Answer.js";
 
-import { users, questions, answers } from "./seed-data.js";
+import { answers } from "../data/answers.js";
+import { questions } from "../data/questions.js";
+import { users } from "../data/users.js";
 
 dotenv.config();
 
