@@ -24,7 +24,9 @@ async function query2() {
 
 async function query3() {
   // Fetch question with the title 'How can I improve the performance of a react app?'
-  const question = await Question.findOne({ title: "How can I improve the performance of a react app?" });
+  const question = await Question.findOne({
+    title: "How can I improve the performance of a react app?",
+  });
   console.log(question);
 }
 
@@ -83,7 +85,9 @@ async function query11() {
 
 async function query12() {
   // Fetch the answer text and author id of all answers for the question 'How do I set up routing with react router v6?'
-  const question = await Question.findOne({ title: "How do I set up routing with react router v6?" });
+  const question = await Question.findOne({
+    title: "How do I set up routing with react router v6?",
+  });
   const answers = await Answer.find({ question: question._id }, { text: 1, author: 1 });
   console.log(answers);
 }
@@ -102,9 +106,7 @@ async function query14() {
 
 async function query15() {
   // Retrieve the ids of all users who have posted answers, along with the number of answers they have posted.
-  const users = await Answer.aggregate([
-    { $group: { _id: "$author", answerCount: { $sum: 1 } } }
-  ]);
+  const users = await Answer.aggregate([{ $group: { _id: "$author", answerCount: { $sum: 1 } } }]);
   console.log(users);
 }
 
@@ -113,7 +115,7 @@ async function query16() {
   const topUsers = await Answer.aggregate([
     { $group: { _id: "$author", answerCount: { $sum: 1 } } },
     { $sort: { answerCount: -1 } },
-    { $limit: 2 }
+    { $limit: 2 },
   ]);
   console.log(topUsers);
 }
@@ -122,17 +124,14 @@ async function query17() {
   // Update the tags of the question 'Why is my async function returning a promise instead of the actual value?' to ['javascript', 'async']
   await Question.updateOne(
     { title: "Why is my async function returning a promise instead of the actual value?" },
-    { $set: { tags: ["javascript", "async"] } }
+    { $set: { tags: ["javascript", "async"] } },
   );
   console.log("Question tags updated.");
 }
 
 async function query18() {
   // Update the name of the user with email 'alice@example.com' to 'Alice Smith'
-  await User.updateOne(
-    { email: "alice@example.com" },
-    { $set: { name: "Alice Smith" } }
-  );
+  await User.updateOne({ email: "alice@example.com" }, { $set: { name: "Alice Smith" } });
   console.log("User name updated.");
 }
 
@@ -206,17 +205,11 @@ async function runQueries() {
     "Update the tags of the question 'Why is my async function returning a promise instead of the actual value?' to ['javascript', 'async']",
   );
   await query17();
-  printHeader(
-    18,
-    "Update the name of the user with email 'alice@example.com' to 'Alice Smith'",
-  );
+  printHeader(18, "Update the name of the user with email 'alice@example.com' to 'Alice Smith'");
   await query18();
   printHeader(19, "Delete the user with email 'jhonny@example.com'");
   await query19();
-  printHeader(
-    20,
-    "Delete all answers of the user with email 'alice@example.com'",
-  );
+  printHeader(20, "Delete all answers of the user with email 'alice@example.com'");
   await query20();
 }
 
